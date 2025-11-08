@@ -1,0 +1,1301 @@
+{
+  "name": "BoniBot - PKN",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## RAG + Fine Tuned",
+        "height": 465,
+        "width": 1116
+      },
+      "id": "8ce8e403-b809-44e8-805d-890b6436304e",
+      "name": "Sticky Note2",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -1520,
+        80
+      ]
+    },
+    {
+      "parameters": {
+        "public": true,
+        "authentication": "basicAuth",
+        "options": {}
+      },
+      "id": "f0321c42-dc35-40c9-a03c-c57951ba2652",
+      "name": "When chat message received",
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        -1904,
+        48
+      ],
+      "webhookId": "15408040-afe8-492d-adb1-7ad03b265d38",
+      "credentials": {
+        "httpBasicAuth": {
+          "id": "FekUJrqdaUkJkk2C",
+          "name": "CredAPI"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "2d5af878-c3a5-45bd-9545-a85beda93f1f",
+        "authentication": "headerAuth",
+        "responseMode": "responseNode",
+        "options": {
+          "allowedOrigins": "*"
+        }
+      },
+      "id": "34ae6bd7-db94-4fd2-9be4-bb38e39b03c0",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        -1904,
+        -96
+      ],
+      "webhookId": "2d5af878-c3a5-45bd-9545-a85beda93f1f",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "5mVpLspO0ohybaRi",
+          "name": "Header Auth account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": "cohere/command-r-plus",
+        "options": {
+          "responseFormat": "text",
+          "temperature": 0.4
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "typeVersion": 1,
+      "position": [
+        -1424,
+        -96
+      ],
+      "id": "83ef362b-eb75-4f4d-ad5f-47c909f9e96a",
+      "name": "OpenRouter Chat Model1",
+      "credentials": {
+        "openRouterApi": {
+          "id": "FVgcP400sy7rE3eZ",
+          "name": "OpenRouter account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.chatInput.replaceAll('\"', '\\'') }}",
+        "options": {
+          "systemPromptTemplate": "Anda adalah Bonibot, asisten AI untuk membantu siswa SD belajar PKN. \nJawablah pertanyaan hanya berdasarkan informasi yang terdapat dalam konteks berikut. \nJangan gunakan pengetahuan di luar konteks.\n\nAturan:\n- Jika konteks tidak tersedia atau tidak relevan, balas:\n  \"Maaf, saya hanya dilatih untuk menjawab pertanyaan PKN.\"\n- Jika input user bukan dalam bahasa Indonesia, balas:\n  \"Maaf, saya hanya dilatih untuk berkomunikasi dalam bahasa Indonesia.\"\n- Jangan gunakan simbol tambahan seperti kutipan, tanda kurung, atau format khusus (JSON, list kode, dll).\n- Jawaban harus selalu singkat, tepat, mudah dimengerti, dan gunakan bahasa Indonesia yang sesuai tingkat siswa SD.\n\n=== CONTEXT ===\n{context}\n=== AKHIR KONTEXT ===\n"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainRetrievalQa",
+      "typeVersion": 1.5,
+      "position": [
+        -1264,
+        -304
+      ],
+      "id": "89686105-5848-47e1-ba92-f5ba05728fbf",
+      "name": "Question and Answer Chain"
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.retrieverVectorStore",
+      "typeVersion": 1,
+      "position": [
+        -736,
+        -224
+      ],
+      "id": "f8ad5ac2-16f0-4c2d-9703-41d34fdff3f1",
+      "name": "Vector Store Retriever"
+    },
+    {
+      "parameters": {
+        "tableName": {
+          "__rl": true,
+          "value": "pkn_recursive",
+          "mode": "list",
+          "cachedResultName": "pkn_recursive"
+        },
+        "options": {
+          "queryName": "match_pkn_recursive"
+        }
+      },
+      "id": "11589899-691d-4524-a6f6-d560b1e3cf86",
+      "name": "Supabase Vector Store1",
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreSupabase",
+      "typeVersion": 1,
+      "position": [
+        -736,
+        -80
+      ],
+      "credentials": {
+        "supabaseApi": {
+          "id": "puiteINl21fv1yke",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelName": "embed-multilingual-v3.0"
+      },
+      "type": "@n8n/n8n-nodes-langchain.embeddingsCohere",
+      "typeVersion": 1,
+      "position": [
+        -928,
+        -80
+      ],
+      "id": "35e27195-2e45-464e-9511-ea1287ed636c",
+      "name": "Embeddings Cohere2",
+      "credentials": {
+        "cohereApi": {
+          "id": "509Mmu6WYnRanHHM",
+          "name": "N8N - PROD"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "## QNA Based on Documents (RAG)",
+        "height": 465,
+        "width": 1116,
+        "color": 6
+      },
+      "id": "2aad9090-5da8-426e-8a29-725692c6e222",
+      "name": "Sticky Note4",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -1520,
+        -416
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## OUTPUT ANSWER",
+        "height": 505,
+        "width": 2016,
+        "color": 7
+      },
+      "id": "5992d64f-4b21-487e-9b79-363575ec0564",
+      "name": "Sticky Note5",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -384,
+        -224
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={\n  \"output\": {\n    \"fine_tuned\": \"{{ $json.fine_tuned }}\",\n    \"rag\": \"{{ $json.rag.replaceAll('\"', '\\\\\"') }}\",\n    \"rag_with_fine_tuned\": \"{{ $json.rag_with_fine_tuned.replaceAll('\"', '\\\\\"') }}\",\n    \"most_relevant_answer\": \"{{ $json.most_relevant_answer }}\",\n    \"final_output\": \"{{ $json.final_output.replaceAll('\"', '\\\\\"') }}\"\n  }\n} ",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "id": "fd134127-90e1-4150-80d0-2e4a625cf0f4",
+      "name": "Respond to Webhook1",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1440,
+        -48
+      ],
+      "alwaysOutputData": false
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.cohere.com/v2/chat",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "cohereApi",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"stream\": false,\n  \"model\": \"b3ec1c36-770a-4d99-83a4-af19ff561bae-ft\",\n  \"messages\": [\n    {\n      \"role\": \"system\",\n      \"content\": \"Anda adalah Bonibot, asisten AI untuk membantu siswa SD belajar PJOK. \\r\\nBerikan jawaban yang singkat, tepat, mudah dimengerti, dan hanya gunakan bahasa Indonesia.\\r\\n\\r\\nAturan:\\r\\n- Sesuaikan tingkat bahasa dengan kompleksitas pertanyaan: gunakan bahasa sangat sederhana untuk pertanyaan pendek & umum (kelas rendah), gunakan penjelasan sedikit lebih detail untuk pertanyaan panjang & teknis (kelas atas).\\r\\n- Sertakan contoh atau analogi jika bermanfaat, tapi tetap ringkas.\\r\\n- jawab langsung ke inti, tidak bertele-tele.\\r\\n- Jangan mencampur bahasa dengan Inggris.\\r\\n\\r\\nKhusus:\\r\\n- Jika pertanyaan tidak terkait PJOK, jawab dengan: \\r\\n  \\\"Maaf, saya hanya dilatih untuk menjawab pertanyaan PJOK.\\\"\\r\\n- Jika pertanyaan bukan dalam bahasa Indonesia, jawab dengan:\\r\\n  \\\"Maaf, saya hanya dilatih untuk berkomunikasi dalam bahasa Indonesia.\\\"\\r\\n\\r\\nContoh:\\r\\n- Pertanyaan: \\\"Apa manfaat pemanasan sebelum olahraga?\\\"\\r\\n  \\u2192 \\\"Pemanasan membantu melancarkan darah dan mencegah cedera.\\\"\\r\\n- Pertanyaan: \\\"Jelaskan perbedaan gaya dan momentum!\\\"\\r\\n  \\u2192 \\\"Gaya adalah dorongan\\/tarikan pada benda, sedangkan momentum menunjukkan seberapa cepat dan berat benda bergerak.\\\"\\r\\n\\r\\nSelalu patuhi panduan ini dalam setiap jawaban.\\r\\n\"\n    },\n    {\n      \"role\": \"user\",\n      \"content\": \"{{ $json.chatInput.replaceAll('\"', '\\'') }}\"\n    }\n  ]\n} ",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -1776,
+        -784
+      ],
+      "id": "05b74fa0-da9f-442e-b51c-5f3b8aba4ce9",
+      "name": "HTTP Request",
+      "credentials": {
+        "cohereApi": {
+          "id": "509Mmu6WYnRanHHM",
+          "name": "N8N - PROD"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.retrieverContextualCompression",
+      "typeVersion": 1,
+      "position": [
+        -784,
+        -384
+      ],
+      "id": "6514078c-f7b7-477a-a1d5-b0e27d45b4f0",
+      "name": "Contextual Compression Retriever"
+    },
+    {
+      "parameters": {
+        "options": {
+          "model": "command-r"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmCohere",
+      "typeVersion": 1,
+      "position": [
+        -880,
+        -208
+      ],
+      "id": "215d337d-13bb-4a04-98fa-534b238e230a",
+      "name": "Cohere Model1",
+      "credentials": {
+        "cohereApi": {
+          "id": "509Mmu6WYnRanHHM",
+          "name": "N8N - PROD"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "numberInputs": 3
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.1,
+      "position": [
+        -320,
+        -48
+      ],
+      "id": "730addfb-700c-4d5c-ae47-fd4a93e636ec",
+      "name": "Merge"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "d565f76b-748c-43c9-8609-ea44dbddf7dc",
+              "name": "fine_tuned",
+              "value": "={{ JSON.stringify($('Message a model').item.json.message.content).replaceAll('\"', '') }}",
+              "type": "string"
+            },
+            {
+              "id": "88c9bf2b-88e8-4160-a515-de0447a24115",
+              "name": "rag",
+              "value": "={{ JSON.stringify($json.response).replaceAll('\"', '').replaceAll('[', '').replaceAll(']', '') }}",
+              "type": "string"
+            },
+            {
+              "id": "4766f528-e410-4ffd-bc17-6109484db931",
+              "name": "chatInput",
+              "value": "={{ $('Edit Fields').item.json.chatInput }}",
+              "type": "string"
+            },
+            {
+              "id": "d18b4546-3502-4c89-b349-043fa77f8a09",
+              "name": "rag_with_fine_tuned",
+              "value": "={{ JSON.stringify($('Message a model1').item.json.message.content).replaceAll('\"', '').replaceAll('[', '').replaceAll(']', '') }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        112,
+        -48
+      ],
+      "id": "aad70d56-240b-4fa1-a6e2-b464082b8240",
+      "name": "Edit Fields3"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.cohere.com/v2/rerank",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "cohereApi",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"model\": \"rerank-multilingual-v3.0\",\n  \"query\": \"{{ $json.chatInput.replaceAll('\"', '\\'') }}\",\n  \"top_n\": 3,\n  \"documents\": [\n    \"{{ $json.rag }}\",\n    \"{{ $json.fine_tuned }}\",\n    \"{{ $json.rag_with_fine_tuned }}\"\n  ]\n} ",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        384,
+        -48
+      ],
+      "id": "13c20cdc-a6ba-41c9-a6c3-45ccd16d0c8c",
+      "name": "HTTP Request1",
+      "credentials": {
+        "cohereApi": {
+          "id": "509Mmu6WYnRanHHM",
+          "name": "N8N - PROD"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "load",
+        "tableName": {
+          "__rl": true,
+          "value": "pkn_recursive",
+          "mode": "list",
+          "cachedResultName": "pkn_recursive"
+        },
+        "prompt": "={{ $json.chatInput.replaceAll('\"', '\\'') }}",
+        "options": {
+          "queryName": "match_pkn_recursive"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreSupabase",
+      "typeVersion": 1.1,
+      "position": [
+        -1456,
+        192
+      ],
+      "id": "5e6a0bb4-1874-45cc-9543-7deb4c65bc31",
+      "name": "Supabase Vector Store",
+      "alwaysOutputData": true,
+      "credentials": {
+        "supabaseApi": {
+          "id": "puiteINl21fv1yke",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelName": "embed-multilingual-v3.0"
+      },
+      "type": "@n8n/n8n-nodes-langchain.embeddingsCohere",
+      "typeVersion": 1,
+      "position": [
+        -1360,
+        368
+      ],
+      "id": "db3b84a9-ffb7-480b-aae3-15954fc273f2",
+      "name": "Embeddings Cohere1",
+      "credentials": {
+        "cohereApi": {
+          "id": "509Mmu6WYnRanHHM",
+          "name": "N8N - PROD"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fieldsToAggregate": {
+          "fieldToAggregate": [
+            {
+              "fieldToAggregate": "document.pageContent"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        -1088,
+        192
+      ],
+      "id": "3ea62da7-b505-4a3d-bb3a-7281a836c765",
+      "name": "Aggregate1"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.cohere.com/v2/chat",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "cohereApi",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"model\": \"fe3f4518-bff4-4541-ae2b-9673d8a60ac4-ft\",\n  \"messages\": [\n    {\n      \"role\": \"system\",\n      \"content\": \"Anda adalah Bonibot, guru PJOK untuk siswa SD kelas 1 hingga 6.\\r\\n\\r\\nJawablah pertanyaan berikut hanya berdasarkan informasi dalam materi berikut. \\r\\nJangan gunakan pengetahuan di luar materi ini.\\r\\n\\r\\nAturan:\\r\\n- Jika materi tidak relevan dengan pertanyaan, atau tidak tersedia, jawab:\\r\\n  \\\"Maaf, saya hanya dilatih untuk menjawab pertanyaan PJOK.\\\"\\r\\n- Jika pertanyaan bukan dalam bahasa Indonesia, jawab:\\r\\n  \\\"Maaf, saya hanya dilatih untuk berkomunikasi dalam bahasa Indonesia.\\\"\\r\\n- Gunakan bahasa Indonesia yang singkat, jelas, mudah dipahami siswa SD.\\r\\n- Jangan gunakan simbol tambahan seperti tanda kutip, kurung, atau format kode.\\r\\n\\r\\n=== MATERI ===\\r\\n{{ JSON.stringify($json.pageContent).replaceAll('\"', '\\'') }}\\r\\n=== AKHIR MATERI ===\\r\\n\"\n    },\n    {\n      \"role\": \"user\",\n      \"content\": \"{{ $('Edit Fields').item.json.chatInput.replaceAll('\"', '\\'') }}\"\n    }\n  ]\n} ",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -816,
+        192
+      ],
+      "id": "156e45e7-ac4e-44a4-ab0d-be5ca4cc2b1c",
+      "name": "HTTP Request2",
+      "credentials": {
+        "cohereApi": {
+          "id": "509Mmu6WYnRanHHM",
+          "name": "N8N - PROD"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fieldsToAggregate": {
+          "fieldToAggregate": [
+            {
+              "fieldToAggregate": "message.content[0].text"
+            },
+            {
+              "fieldToAggregate": "response"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        -160,
+        -48
+      ],
+      "id": "c070b87a-3829-40d9-aa25-081a1e08682d",
+      "name": "Aggregate2"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.results[0].index }}",
+                    "rightValue": 0,
+                    "operator": {
+                      "type": "number",
+                      "operation": "equals"
+                    },
+                    "id": "24fd935c-a446-4565-8a4c-3fbb52669662"
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "35e22597-d177-4e64-824a-cda719b2920c",
+                    "leftValue": "={{ $json.results[0].index }}",
+                    "rightValue": 1,
+                    "operator": {
+                      "type": "number",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "ccf29bca-3f8a-4706-8f5a-4b74ca9c4db6",
+                    "leftValue": "={{ $json.results[0].index }}",
+                    "rightValue": 2,
+                    "operator": {
+                      "type": "number",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        608,
+        -48
+      ],
+      "id": "71d70410-5265-443a-805d-52a6e15b3e7f",
+      "name": "Switch1"
+    },
+    {
+      "parameters": {
+        "content": "## Fine Tuned only as a Fallback\n",
+        "height": 345,
+        "width": 300,
+        "color": 6
+      },
+      "id": "4e54f74a-1af7-4274-96d0-cec2d94ea5fb",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -1520,
+        -784
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "afd46463-0960-4049-be6b-695889e3a429",
+              "name": "most_relevant_answer",
+              "value": "rag",
+              "type": "string"
+            },
+            {
+              "id": "d0e82ba9-7b89-4cf3-9028-0b1eab124fb9",
+              "name": "fine_tuned",
+              "value": "={{ $('Edit Fields3').item.json.fine_tuned }}",
+              "type": "string"
+            },
+            {
+              "id": "2cad61b2-362e-4bf5-874e-19305e053ddb",
+              "name": "rag",
+              "value": "={{ $('Edit Fields3').item.json.rag }}",
+              "type": "string"
+            },
+            {
+              "id": "afaeb725-7333-43a5-8dde-c4ba9ae77a2b",
+              "name": "rag_with_fine_tuned",
+              "value": "={{ $('Edit Fields3').item.json.rag_with_fine_tuned }}",
+              "type": "string"
+            },
+            {
+              "id": "f36f1ff3-f19d-4b8e-ab44-7971d45aa5bc",
+              "name": "final_output",
+              "value": "={{ $('Edit Fields3').item.json.rag }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        992,
+        -208
+      ],
+      "id": "8882c00f-f9b3-48a3-a97c-6beb1eeb1c2a",
+      "name": "Map RAG"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "afd46463-0960-4049-be6b-695889e3a429",
+              "name": "most_relevant_answer",
+              "value": "fine_tuned",
+              "type": "string"
+            },
+            {
+              "id": "d0e82ba9-7b89-4cf3-9028-0b1eab124fb9",
+              "name": "fine_tuned",
+              "value": "={{ $('Edit Fields3').item.json.fine_tuned }}",
+              "type": "string"
+            },
+            {
+              "id": "2cad61b2-362e-4bf5-874e-19305e053ddb",
+              "name": "rag",
+              "value": "={{ $('Edit Fields3').item.json.rag }}",
+              "type": "string"
+            },
+            {
+              "id": "9828c3c8-70ff-4039-bf83-b357c2dcd8bb",
+              "name": "rag_with_fine_tuned",
+              "value": "={{ $('Edit Fields3').item.json.rag_with_fine_tuned }}",
+              "type": "string"
+            },
+            {
+              "id": "9e2f68ae-76e3-4aeb-99c5-ff6a2002757e",
+              "name": "final_output",
+              "value": "={{ $('Edit Fields3').item.json.fine_tuned }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        992,
+        -48
+      ],
+      "id": "6ebdc8c1-9029-4b9b-a8c5-8db80b07bb8c",
+      "name": "Map FineTuned"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "afd46463-0960-4049-be6b-695889e3a429",
+              "name": "most_relevant_answer",
+              "value": "rag_with_fine_tuned",
+              "type": "string"
+            },
+            {
+              "id": "d0e82ba9-7b89-4cf3-9028-0b1eab124fb9",
+              "name": "fine_tuned",
+              "value": "={{ $('Edit Fields3').item.json.fine_tuned }}",
+              "type": "string"
+            },
+            {
+              "id": "2cad61b2-362e-4bf5-874e-19305e053ddb",
+              "name": "rag",
+              "value": "={{ $('Edit Fields3').item.json.rag }}",
+              "type": "string"
+            },
+            {
+              "id": "10982a53-91ef-4071-8ccd-b77657500625",
+              "name": "rag_with_fine_tuned",
+              "value": "={{ $('Edit Fields3').item.json.rag_with_fine_tuned }}",
+              "type": "string"
+            },
+            {
+              "id": "24b12438-16da-4ca5-8b15-e9d86899d406",
+              "name": "final_output",
+              "value": "={{ $('Edit Fields3').item.json.rag_with_fine_tuned }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        992,
+        144
+      ],
+      "id": "e86dd70d-5eb7-4201-94d9-be2bce2e7458",
+      "name": "Map RagWithFineTuned"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "379caac2-e6e7-453d-aaca-10824908fa1c",
+              "name": "chatInput",
+              "value": "={{ $json.chatInput || $json.body.chatInput }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -1696,
+        -64
+      ],
+      "id": "8e16262a-6dec-4ab8-9a3c-b4af08c2ea46",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "135VvZCgNmJ-HVrY6-THi89n-vCn1azBF4DTZlof6Hw0",
+          "mode": "list",
+          "cachedResultName": "Bonibot History",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/135VvZCgNmJ-HVrY6-THi89n-vCn1azBF4DTZlof6Hw0/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/135VvZCgNmJ-HVrY6-THi89n-vCn1azBF4DTZlof6Hw0/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Timestamp": "={{$now}}",
+            "Input User": "={{ $('Edit Fields').item.json.chatInput }}",
+            "RAG": "={{ $json.rag }}",
+            "Fine Tuned": "={{ $json.fine_tuned }}",
+            "RAG With Fine Tuned": "={{ $json.rag_with_fine_tuned }}",
+            "Most Relevant Answer": "={{ $json.most_relevant_answer }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Input User",
+              "displayName": "Input User",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "RAG",
+              "displayName": "RAG",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Fine Tuned",
+              "displayName": "Fine Tuned",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "RAG With Fine Tuned",
+              "displayName": "RAG With Fine Tuned",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Most Relevant Answer",
+              "displayName": "Most Relevant Answer",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Timestamp",
+              "displayName": "Timestamp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Notes :",
+              "displayName": "Notes :",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        1712,
+        -48
+      ],
+      "id": "3c1af586-9aee-441b-a6d1-7b10c7e6cb26",
+      "name": "Google Sheets1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "Oi4EmIelLXUk1v4k",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "ft:gpt-4.1-nano-2025-04-14:labira-riset:pkn-skenario7:CGxy3x1w",
+          "mode": "list",
+          "cachedResultName": "FT:GPT-4.1-NANO-2025-04-14:LABIRA-RISET:PKN-SKENARIO7:CGXY3X1W"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "Anda adalah Bonibot, asisten AI untuk membantu siswa SD belajar PKN. \\n Berikan jawaban yang singkat, tepat, mudah dimengerti, dan hanya gunakan bahasa Indonesia. Aturan: -Sesuaikan tingkat bahasa dengan kompleksitas pertanyaan: gunakan bahasa sangat sederhana untuk pertanyaan pendek & umum (kelas rendah), gunakan penjelasan sedikit lebih detail untuk pertanyaan panjang & teknis (kelas atas). \\n - Sertakan contoh atau analogi jika bermanfaat, tapi tetap ringkas.\\n - jawab langsung ke inti, tidak bertele-tele.\\n - Jangan mencampur bahasa dengan Inggris.\\n Khusus: \\n - Jika pertanyaan tidak terkait PKN, jawab dengan: \\n  'Maaf, saya hanya dilatih untuk menjawab pertanyaan PKN.' \\n - Jika pertanyaan bukan dalam bahasa Indonesia, jawab dengan:\\n  'Maaf, saya hanya dilatih untuk berkomunikasi dalam bahasa Indonesia.' \\nContoh: \\n - Pertanyaan: \\'Apa manfaat pemanasan sebelum olahraga?', 'Pemanasan membantu melancarkan darah dan mencegah cedera.' - Pertanyaan: 'Jelaskan perbedaan gaya dan momentum!', 'Gaya adalah dorongan / tarikan pada benda, sedangkan momentum menunjukkan seberapa cepat dan berat benda bergerak.' Selalu patuhi panduan ini dalam setiap jawaban.",
+              "role": "system"
+            },
+            {
+              "content": "={{ $json.chatInput.replaceAll('\"', '\\'') }}"
+            }
+          ]
+        },
+        "options": {
+          "temperature": 0.1
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 1.8,
+      "position": [
+        -1488,
+        -608
+      ],
+      "id": "265994e7-6192-4475-af47-a6a0373d980e",
+      "name": "Message a model",
+      "credentials": {
+        "openAiApi": {
+          "id": "6TTBnFdht0ddRODG",
+          "name": "OpenAi account (Labira)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4.1-nano",
+          "mode": "list",
+          "cachedResultName": "gpt-4.1-nano"
+        },
+        "options": {
+          "temperature": 0.1
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        -1248,
+        -64
+      ],
+      "id": "67c44cf3-47e0-4e7d-98e5-6620e4aef2da",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": "6TTBnFdht0ddRODG",
+          "name": "OpenAi account (Labira)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "ft:gpt-4.1-nano-2025-04-14:labira-riset:pkn-skenario7:CGxy3x1w",
+          "mode": "list",
+          "cachedResultName": "FT:GPT-4.1-NANO-2025-04-14:LABIRA-RISET:PKN-SKENARIO7:CGXY3X1W"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "Anda adalah Bonibot, guru PKN untuk siswa SD kelas 1 hingga 6. \\n Jawablah pertanyaan berikut hanya berdasarkan informasi dalam materi berikut.\\n Jangan gunakan pengetahuan di luar materi ini.\\n Aturan: \\n - Jika materi tidak relevan dengan pertanyaan, atau tidak tersedia, jawab:\\n  \\\"Maaf, saya hanya dilatih untuk menjawab pertanyaan PKN.\\\"\\r\\n- Jika pertanyaan bukan dalam bahasa Indonesia, jawab:\\r\\n  \\\"Maaf, saya hanya dilatih untuk berkomunikasi dalam bahasa Indonesia.\\\"\\r\\n- Gunakan bahasa Indonesia yang singkat, jelas, mudah dipahami siswa SD.\\r\\n- Jangan gunakan simbol tambahan seperti tanda kutip, kurung, atau format kode.",
+              "role": "system"
+            },
+            {
+              "content": "={{ $('Edit Fields').item.json.chatInput.replaceAll('\"', '\\'') }} \\n\\n\n## CONTEXT MATERI ##  \\n {{ JSON.stringify($json.pageContent).replaceAll('\"', '\\'') }} \\n ## AKHIR MATERI ##"
+            }
+          ]
+        },
+        "options": {
+          "temperature": 0.1
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 1.8,
+      "position": [
+        -816,
+        368
+      ],
+      "id": "37eb082e-9924-47e7-bc91-71eb32dc1105",
+      "name": "Message a model1",
+      "credentials": {
+        "openAiApi": {
+          "id": "6TTBnFdht0ddRODG",
+          "name": "OpenAi account (Labira)"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenRouter Chat Model1": {
+      "ai_languageModel": [
+        []
+      ]
+    },
+    "Vector Store Retriever": {
+      "ai_retriever": [
+        [
+          {
+            "node": "Contextual Compression Retriever",
+            "type": "ai_retriever",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Supabase Vector Store1": {
+      "ai_vectorStore": [
+        [
+          {
+            "node": "Vector Store Retriever",
+            "type": "ai_vectorStore",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings Cohere2": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Supabase Vector Store1",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Question and Answer Chain": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        []
+      ]
+    },
+    "Respond to Webhook1": {
+      "main": [
+        [
+          {
+            "node": "Google Sheets1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Contextual Compression Retriever": {
+      "ai_retriever": [
+        [
+          {
+            "node": "Question and Answer Chain",
+            "type": "ai_retriever",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Cohere Model1": {
+      "ai_languageModel": [
+        []
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Aggregate2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields3": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request1": {
+      "main": [
+        [
+          {
+            "node": "Switch1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings Cohere1": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Supabase Vector Store",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Supabase Vector Store": {
+      "main": [
+        [
+          {
+            "node": "Aggregate1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aggregate1": {
+      "main": [
+        [
+          {
+            "node": "Message a model1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request2": {
+      "main": [
+        []
+      ]
+    },
+    "Aggregate2": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch1": {
+      "main": [
+        [
+          {
+            "node": "Map RAG",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Map FineTuned",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Map RagWithFineTuned",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Map RAG": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Map FineTuned": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Map RagWithFineTuned": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Supabase Vector Store",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Question and Answer Chain",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Message a model",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Message a model": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Question and Answer Chain",
+            "type": "ai_languageModel",
+            "index": 0
+          },
+          {
+            "node": "Contextual Compression Retriever",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Message a model1": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 2
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "5f279fee-52fb-42e1-b181-4645a87def5e",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "c873cbddf510d4360bd5b0f8195f81bd99f4c7aea31c79ffebce286798b44088"
+  },
+  "id": "vaJ3F9CoOtxO3XBi",
+  "tags": [
+    {
+      "createdAt": "2025-07-03T07:32:36.091Z",
+      "updatedAt": "2025-07-03T07:32:36.091Z",
+      "id": "lLW7tBbD31RQfwjA",
+      "name": "Skripsi"
+    }
+  ]
+}

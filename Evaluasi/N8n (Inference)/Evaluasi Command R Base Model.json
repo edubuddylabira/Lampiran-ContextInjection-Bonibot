@@ -1,0 +1,306 @@
+{
+  "name": "Evaluasi Command R Base Model",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -1760,
+        -464
+      ],
+      "id": "b0a9c91f-9fbe-4d91-a616-252300c77297",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1dX72ZJsVyTEU0jRVSvu4uZZjpwf3JshLXpmIfvz2sS4",
+          "mode": "list",
+          "cachedResultName": "Evaluasi-Command-R-Base-Model",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1dX72ZJsVyTEU0jRVSvu4uZZjpwf3JshLXpmIfvz2sS4/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1dX72ZJsVyTEU0jRVSvu4uZZjpwf3JshLXpmIfvz2sS4/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [
+        -1536,
+        -464
+      ],
+      "id": "9e3fce74-6a56-40ff-90ac-332fd14a8735",
+      "name": "Get row(s) in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "Oi4EmIelLXUk1v4k",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        -1328,
+        -464
+      ],
+      "id": "b22f2521-f362-47be-b2f7-fc27da728976",
+      "name": "Loop Over Items"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a0e7db9f-5760-4099-8305-0bbce83b123c",
+              "name": "Question",
+              "value": "={{ JSON.stringify($json.Input).replaceAll('\"', '') }}",
+              "type": "string"
+            },
+            {
+              "id": "9f354890-0995-421d-8558-b39ac2cd7923",
+              "name": "row_number",
+              "value": "={{ $json.row_number }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -1040,
+        -400
+      ],
+      "id": "d50fe41c-808b-4a68-943f-35d8df1af6b3",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1dX72ZJsVyTEU0jRVSvu4uZZjpwf3JshLXpmIfvz2sS4",
+          "mode": "list",
+          "cachedResultName": "Evaluasi-Command-R-Base-Model",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1dX72ZJsVyTEU0jRVSvu4uZZjpwf3JshLXpmIfvz2sS4/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1dX72ZJsVyTEU0jRVSvu4uZZjpwf3JshLXpmIfvz2sS4/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "row_number": "={{ $('Edit Fields').item.json.row_number }}",
+            "Command-R": "={{ $json.text }}"
+          },
+          "matchingColumns": [
+            "row_number"
+          ],
+          "schema": [
+            {
+              "id": "Input",
+              "displayName": "Input",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Ground Truth",
+              "displayName": "Ground Truth",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Command-R",
+              "displayName": "Command-R",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [
+        -464,
+        -416
+      ],
+      "id": "86ac8089-7037-4271-bf66-a2267a1d6526",
+      "name": "Update row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "Oi4EmIelLXUk1v4k",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.Question }}",
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.7,
+      "position": [
+        -848,
+        -432
+      ],
+      "id": "f387cc9c-4847-40ea-adee-adbe37aaa56f",
+      "name": "Basic LLM Chain"
+    },
+    {
+      "parameters": {
+        "model": "command-r-08-2024",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatCohere",
+      "typeVersion": 1,
+      "position": [
+        -768,
+        -304
+      ],
+      "id": "09391119-18cb-4081-8570-c968e952976a",
+      "name": "Cohere Chat Model",
+      "credentials": {
+        "cohereApi": {
+          "id": "509Mmu6WYnRanHHM",
+          "name": "N8N - PROD"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Cohere Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Basic LLM Chain": {
+      "main": [
+        [
+          {
+            "node": "Update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "6e2eb8b6-4d5b-4661-bf9c-a6f32c20e96c",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "c873cbddf510d4360bd5b0f8195f81bd99f4c7aea31c79ffebce286798b44088"
+  },
+  "id": "nwYrc8bZ8GkkA6aV",
+  "tags": []
+}

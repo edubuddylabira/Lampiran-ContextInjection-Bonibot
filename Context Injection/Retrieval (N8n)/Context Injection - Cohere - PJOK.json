@@ -1,0 +1,973 @@
+{
+  "name": "Uji Program - Cohere - PJOK",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        624,
+        -256
+      ],
+      "id": "a98ff316-a30c-421b-b38b-c055e0f3d378",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1pLHgOZ7HVjwaMnoy3725N-DY3wScQCQZg5HzdfsaFVU",
+          "mode": "list",
+          "cachedResultName": "Context Injection - PJOK (978)",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1pLHgOZ7HVjwaMnoy3725N-DY3wScQCQZg5HzdfsaFVU/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 295013637,
+          "mode": "list",
+          "cachedResultName": "for-finetune",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1pLHgOZ7HVjwaMnoy3725N-DY3wScQCQZg5HzdfsaFVU/edit#gid=295013637"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [
+        832,
+        -256
+      ],
+      "id": "8eac3421-9adb-4e47-a42c-5af73d05e625",
+      "name": "Get row(s) in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "Oi4EmIelLXUk1v4k",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        1088,
+        -480
+      ],
+      "id": "9633ec65-d5bb-41fd-93c7-ed0467070354",
+      "name": "Loop Over Items"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a6d02ad0-11f2-40b4-bcab-82cff2dd5c1c",
+              "name": "query_pj",
+              "value": "={{ $json.Pertanyaan + \" \" + $json.Jawaban }}",
+              "type": "string"
+            },
+            {
+              "id": "7c571479-54fa-4144-b5f1-022870844523",
+              "name": "query_p",
+              "value": "={{ $json.Pertanyaan }}",
+              "type": "string"
+            },
+            {
+              "id": "ab9b8886-7895-464a-befb-924fd39df1cd",
+              "name": "query_j",
+              "value": "={{ $json.Jawaban }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1296,
+        -560
+      ],
+      "id": "91b41215-d118-4f39-a75f-57143f953e31",
+      "name": "Edit Fields1"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "dbaf5231-c5d3-4838-b823-64e2a38da967",
+              "leftValue": "={{ $json.row_number }}",
+              "rightValue": 41,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1264,
+        -240
+      ],
+      "id": "b1a43edb-f2af-4bfa-9df0-0653a5612772",
+      "name": "If3"
+    },
+    {
+      "parameters": {
+        "mode": "load",
+        "tableName": {
+          "__rl": true,
+          "value": "demo_pjok_sentence",
+          "mode": "list",
+          "cachedResultName": "demo_pjok_sentence"
+        },
+        "prompt": "={{ $json.query_pj }}",
+        "topK": 3,
+        "options": {
+          "queryName": "match_demo_pjok_sentence"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreSupabase",
+      "typeVersion": 1.3,
+      "position": [
+        1680,
+        -544
+      ],
+      "id": "968e1255-f2c8-4f6b-b88b-37b5f06cc17c",
+      "name": "Supabase Vector Store",
+      "alwaysOutputData": false,
+      "credentials": {
+        "supabaseApi": {
+          "id": "puiteINl21fv1yke",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "## Sentence Chunking\n",
+        "height": 256,
+        "width": 1664
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1616,
+        -640
+      ],
+      "typeVersion": 1,
+      "id": "dd02c931-c304-4367-b397-beadc8fe335a",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "de7c1304-acdf-47d7-859a-cd822330fa35",
+              "name": "context",
+              "value": "={{ $('Aggregate').item.json.pageContent[$json.results[0].index] }}",
+              "type": "string"
+            },
+            {
+              "id": "9dccabab-1af9-4d00-9d5e-d46e85c8b558",
+              "name": "supabase_threshold",
+              "value": "={{ [$('Aggregate').item.json.score[0],$('Aggregate').item.json.score[1],$('Aggregate').item.json.score[2]] }}",
+              "type": "array"
+            },
+            {
+              "id": "4fc747f9-46f9-4d0a-bd6b-4b4393b2d20c",
+              "name": "top1_supabase",
+              "value": "={{ $('Aggregate').item.json.pageContent[0] }}",
+              "type": "string"
+            },
+            {
+              "id": "328ab390-6bd1-416a-a4a8-d0bbec094400",
+              "name": "top2_supabase",
+              "value": "={{ $('Aggregate').item.json.pageContent[1] }}",
+              "type": "string"
+            },
+            {
+              "id": "c67b062c-8264-41ba-b199-18fa8277ef05",
+              "name": "top3_supabase",
+              "value": "={{ $('Aggregate').item.json.pageContent[2] }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2320,
+        -560
+      ],
+      "id": "c781f6ae-4215-43d0-aa78-31ce68241e7a",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "7c7e73b1-6389-4ed3-9aaf-a155c4a3249d",
+              "leftValue": "={{ $json.supabase_threshold[0] }}",
+              "rightValue": 0.5,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            },
+            {
+              "id": "0e653fcc-a8d6-4e44-a83b-9ba1ad3160fb",
+              "leftValue": "={{ $json.supabase_threshold[1] }}",
+              "rightValue": 0.5,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            },
+            {
+              "id": "f9609354-51bf-4811-b869-b3fd80450c01",
+              "leftValue": "={{ $json.supabase_threshold[2] }}",
+              "rightValue": 0.5,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2576,
+        -544
+      ],
+      "id": "7a48064d-311d-4765-b9d6-ab593aa037cb",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "fieldsToAggregate": {
+          "fieldToAggregate": [
+            {
+              "fieldToAggregate": "document.pageContent"
+            },
+            {
+              "fieldToAggregate": "score"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        2016,
+        -560
+      ],
+      "id": "898aa287-4a2f-46fd-a536-79e0572af165",
+      "name": "Aggregate"
+    },
+    {
+      "parameters": {
+        "amount": 2
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        3296,
+        -240
+      ],
+      "id": "66d86a10-4f54-486c-9c1a-b4f70d9ddf6a",
+      "name": "Wait",
+      "webhookId": "e63b4ae9-a650-40cb-a353-c6f068dadecf"
+    },
+    {
+      "parameters": {
+        "mode": "load",
+        "tableName": {
+          "__rl": true,
+          "value": "demo_pjok_recursive",
+          "mode": "list",
+          "cachedResultName": "demo_pjok_recursive"
+        },
+        "prompt": "={{ $json.query_pj }}",
+        "topK": 3,
+        "options": {
+          "queryName": "match_ebooks_recursive"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreSupabase",
+      "typeVersion": 1.3,
+      "position": [
+        1680,
+        -272
+      ],
+      "id": "db848aae-5196-4027-ba78-47b1eb96a815",
+      "name": "Supabase Vector Store1",
+      "alwaysOutputData": false,
+      "credentials": {
+        "supabaseApi": {
+          "id": "puiteINl21fv1yke",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "## Recursive Chunking\n\n",
+        "height": 256,
+        "width": 1616,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1616,
+        -368
+      ],
+      "typeVersion": 1,
+      "id": "c464cc43-2641-4b94-9a03-35029f008c6c",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "de7c1304-acdf-47d7-859a-cd822330fa35",
+              "name": "context",
+              "value": "={{ $('Aggregate1').item.json.pageContent[$json.results[0].index] }}",
+              "type": "string"
+            },
+            {
+              "id": "9dccabab-1af9-4d00-9d5e-d46e85c8b558",
+              "name": "supabase_threshold",
+              "value": "={{ [$('Aggregate1').item.json.score[0],$('Aggregate1').item.json.score[1],$('Aggregate1').item.json.score[2]] }}",
+              "type": "array"
+            },
+            {
+              "id": "4fc747f9-46f9-4d0a-bd6b-4b4393b2d20c",
+              "name": "top1_supabase",
+              "value": "={{ $('Aggregate1').item.json.pageContent[0] }}",
+              "type": "string"
+            },
+            {
+              "id": "328ab390-6bd1-416a-a4a8-d0bbec094400",
+              "name": "top2_supabase",
+              "value": "={{ $('Aggregate1').item.json.pageContent[1] }}",
+              "type": "string"
+            },
+            {
+              "id": "c67b062c-8264-41ba-b199-18fa8277ef05",
+              "name": "top3_supabase",
+              "value": "={{ $('Aggregate1').item.json.pageContent[2] }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2320,
+        -288
+      ],
+      "id": "b0521626-b876-4cec-b940-c1727595d837",
+      "name": "Edit Fields2"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "7c7e73b1-6389-4ed3-9aaf-a155c4a3249d",
+              "leftValue": "={{ $json.supabase_threshold[0] }}",
+              "rightValue": 0.5,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            },
+            {
+              "id": "0e653fcc-a8d6-4e44-a83b-9ba1ad3160fb",
+              "leftValue": "={{ $json.supabase_threshold[1] }}",
+              "rightValue": 0.5,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            },
+            {
+              "id": "f9609354-51bf-4811-b869-b3fd80450c01",
+              "leftValue": "={{ $json.supabase_threshold[2] }}",
+              "rightValue": 0.5,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2576,
+        -272
+      ],
+      "id": "82c41ff7-d663-466a-97c2-556d7710371c",
+      "name": "If1"
+    },
+    {
+      "parameters": {
+        "fieldsToAggregate": {
+          "fieldToAggregate": [
+            {
+              "fieldToAggregate": "document.pageContent"
+            },
+            {
+              "fieldToAggregate": "score"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        2016,
+        -288
+      ],
+      "id": "6c172633-570b-438e-ba6b-b22992135f46",
+      "name": "Aggregate1"
+    },
+    {
+      "parameters": {
+        "modelName": "embed-multilingual-v3.0"
+      },
+      "type": "@n8n/n8n-nodes-langchain.embeddingsCohere",
+      "typeVersion": 1,
+      "position": [
+        1472,
+        -224
+      ],
+      "id": "efa5c0b0-7848-4af7-8787-0e4809d52a4d",
+      "name": "Embeddings Cohere",
+      "credentials": {
+        "cohereApi": {
+          "id": "509Mmu6WYnRanHHM",
+          "name": "N8N - PROD"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1pLHgOZ7HVjwaMnoy3725N-DY3wScQCQZg5HzdfsaFVU",
+          "mode": "list",
+          "cachedResultName": "Context Injection - PJOK (978)",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1pLHgOZ7HVjwaMnoy3725N-DY3wScQCQZg5HzdfsaFVU/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 295013637,
+          "mode": "list",
+          "cachedResultName": "for-finetune",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1pLHgOZ7HVjwaMnoy3725N-DY3wScQCQZg5HzdfsaFVU/edit#gid=295013637"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "row_number": "={{ $('If3').item.json.row_number }}",
+            "Sentence Chunking": "={{ JSON.stringify($json.top1_supabase).replaceAll(\"\\\"\", \"\").replaceAll(\"\\\\r\", \"\").replaceAll(\"\\\\n\", \"\").replaceAll(\"  \", \" \") }}"
+          },
+          "matchingColumns": [
+            "row_number"
+          ],
+          "schema": [
+            {
+              "id": "Kelas",
+              "displayName": "Kelas",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Pertanyaan",
+              "displayName": "Pertanyaan",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Jawaban",
+              "displayName": "Jawaban",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Context",
+              "displayName": "Context",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Sentence Chunking",
+              "displayName": "Sentence Chunking",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Recursive Chunking",
+              "displayName": "Recursive Chunking",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [
+        2960,
+        -576
+      ],
+      "id": "5aca5dc9-82d0-4483-9dc4-f2c78836a13d",
+      "name": "Update Sentence",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "Oi4EmIelLXUk1v4k",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1pLHgOZ7HVjwaMnoy3725N-DY3wScQCQZg5HzdfsaFVU",
+          "mode": "list",
+          "cachedResultName": "Context Injection - PJOK (978)",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1pLHgOZ7HVjwaMnoy3725N-DY3wScQCQZg5HzdfsaFVU/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 295013637,
+          "mode": "list",
+          "cachedResultName": "for-finetune",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1pLHgOZ7HVjwaMnoy3725N-DY3wScQCQZg5HzdfsaFVU/edit#gid=295013637"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "row_number": "={{ $('If3').item.json.row_number }}",
+            "Recursive Chunking": "={{ JSON.stringify($json.top1_supabase).replaceAll(\"\\\"\", \"\").replaceAll(\"\\\\r\", \"\").replaceAll(\"\\\\n\", \"\").replaceAll(\"  \", \" \") }}"
+          },
+          "matchingColumns": [
+            "row_number"
+          ],
+          "schema": [
+            {
+              "id": "Kelas",
+              "displayName": "Kelas",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Pertanyaan",
+              "displayName": "Pertanyaan",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Jawaban",
+              "displayName": "Jawaban",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Context",
+              "displayName": "Context",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Sentence Chunking",
+              "displayName": "Sentence Chunking",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Recursive Chunking",
+              "displayName": "Recursive Chunking",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [
+        2960,
+        -304
+      ],
+      "id": "973d3334-5042-4861-9e80-b4c326940a3b",
+      "name": "Update Recursive",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "Oi4EmIelLXUk1v4k",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "pinData": {
+    "When clicking ‘Execute workflow’": [
+      {
+        "json": {}
+      }
+    ]
+  },
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [],
+        [
+          {
+            "node": "If3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields1": {
+      "main": [
+        [
+          {
+            "node": "Supabase Vector Store",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Supabase Vector Store1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If3": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aggregate": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Supabase Vector Store": {
+      "main": [
+        [
+          {
+            "node": "Aggregate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Update Sentence",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Supabase Vector Store1": {
+      "main": [
+        [
+          {
+            "node": "Aggregate1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields2": {
+      "main": [
+        [
+          {
+            "node": "If1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If1": {
+      "main": [
+        [
+          {
+            "node": "Update Recursive",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aggregate1": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings Cohere": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Supabase Vector Store",
+            "type": "ai_embedding",
+            "index": 0
+          },
+          {
+            "node": "Supabase Vector Store1",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update Sentence": {
+      "main": [
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update Recursive": {
+      "main": [
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "190b2a94-eb2e-406c-830e-b93ff41b8b66",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "c873cbddf510d4360bd5b0f8195f81bd99f4c7aea31c79ffebce286798b44088"
+  },
+  "id": "LZC8htopQ2YSL21f",
+  "tags": []
+}

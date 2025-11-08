@@ -1,0 +1,388 @@
+{
+  "name": "Evaluasi Bonibot Pro",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -1760,
+        -464
+      ],
+      "id": "be0f1938-8efd-43cf-a5d6-c98838b52f0a",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1h_cXrzUBI1DNIFvcmRS6rM-pOUFm7Ip59zGzEOj-xU4",
+          "mode": "list",
+          "cachedResultName": "evaluasi-bonibot-20%",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1h_cXrzUBI1DNIFvcmRS6rM-pOUFm7Ip59zGzEOj-xU4/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 378652741,
+          "mode": "list",
+          "cachedResultName": "Cohere",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1h_cXrzUBI1DNIFvcmRS6rM-pOUFm7Ip59zGzEOj-xU4/edit#gid=378652741"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [
+        -1536,
+        -464
+      ],
+      "id": "8b5dc6c8-112d-4bef-9bdd-a516aced9df5",
+      "name": "Get row(s) in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "Oi4EmIelLXUk1v4k",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        -1328,
+        -464
+      ],
+      "id": "c4e4db39-401a-427d-8921-6b38ef7d0811",
+      "name": "Loop Over Items"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a0e7db9f-5760-4099-8305-0bbce83b123c",
+              "name": "Question",
+              "value": "={{ JSON.stringify($json.Input).replaceAll('\"', ''). replaceAll('\\\\', '') }}",
+              "type": "string"
+            },
+            {
+              "id": "9f354890-0995-421d-8558-b39ac2cd7923",
+              "name": "row_number",
+              "value": "={{ $json.row_number }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -944,
+        -352
+      ],
+      "id": "e75a8b92-953a-4a2a-808a-fbf673af7b36",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1h_cXrzUBI1DNIFvcmRS6rM-pOUFm7Ip59zGzEOj-xU4",
+          "mode": "list",
+          "cachedResultName": "evaluasi-bonibot-20%",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1h_cXrzUBI1DNIFvcmRS6rM-pOUFm7Ip59zGzEOj-xU4/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 378652741,
+          "mode": "list",
+          "cachedResultName": "Cohere",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1h_cXrzUBI1DNIFvcmRS6rM-pOUFm7Ip59zGzEOj-xU4/edit#gid=378652741"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "row_number": "={{ $('Edit Fields').item.json.row_number }}",
+            "Fine-Tuned": "={{ $json.output.fine_tuned }}",
+            "RAG": "={{ $json.output.rag.replaceAll('\"', '').replaceAll('[', '').replaceAll(']', '') }}",
+            "RAG-With-Fine-Tuned": "={{ $json.output.rag_with_fine_tuned.replaceAll('\"', '').replaceAll('[', '').replaceAll(']', '') }}",
+            "most-relevant-answer": "={{ $json.output.most_relevant_answer }}",
+            "final-output": "={{ $json.output.final_output.replaceAll('\"', '').replaceAll('[', '').replaceAll(']', '') }}"
+          },
+          "matchingColumns": [
+            "row_number"
+          ],
+          "schema": [
+            {
+              "id": "Input",
+              "displayName": "Input",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Ground Truth",
+              "displayName": "Ground Truth",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Fine-Tuned",
+              "displayName": "Fine-Tuned",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "RAG",
+              "displayName": "RAG",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "RAG-With-Fine-Tuned",
+              "displayName": "RAG-With-Fine-Tuned",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "most-relevant-answer",
+              "displayName": "most-relevant-answer",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "final-output",
+              "displayName": "final-output",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [
+        -384,
+        -336
+      ],
+      "id": "c866872e-13c0-46fe-a183-422be4c4019b",
+      "name": "Update row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "Oi4EmIelLXUk1v4k",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://grub-robust-positively.ngrok-free.app/webhook/499cb62d-c3a0-4d83-87a1-f3467f7197a3",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "chatInput",
+              "value": "={{ $json.Question }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -720,
+        -384
+      ],
+      "id": "95eec54c-4bfb-47b3-b49d-00ed01103c02",
+      "name": "HTTP Request",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "5mVpLspO0ohybaRi",
+          "name": "Header Auth account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "dbaf5231-c5d3-4838-b823-64e2a38da967",
+              "leftValue": "={{ $json.row_number }}",
+              "rightValue": 155,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -1152,
+        -336
+      ],
+      "id": "635f9aa7-aafb-4668-a5ec-b1c833e43fa5",
+      "name": "If3"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [],
+        [
+          {
+            "node": "If3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If3": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "6b6d5fee-a972-41eb-9512-e153fe5dc5fe",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "c873cbddf510d4360bd5b0f8195f81bd99f4c7aea31c79ffebce286798b44088"
+  },
+  "id": "maqFSCBSe98ZTvra",
+  "tags": []
+}

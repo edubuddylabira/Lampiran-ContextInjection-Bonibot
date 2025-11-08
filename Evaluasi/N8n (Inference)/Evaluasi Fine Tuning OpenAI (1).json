@@ -1,0 +1,1956 @@
+{
+  "name": "Evaluasi Fine Tuning OpenAI",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "7cbab838-0516-4e85-922c-1c2fd2135481",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1EC9XFM-XnBR8IZl1IokNxkeEyxJ7xG4jjLlNeaZm7Ss",
+          "mode": "list",
+          "cachedResultName": "Evaluasi (Dataset PJOK & PPKN)",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1EC9XFM-XnBR8IZl1IokNxkeEyxJ7xG4jjLlNeaZm7Ss/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1068374712,
+          "mode": "list",
+          "cachedResultName": "Hasil Evaluasi PJOK - Context Manual",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1EC9XFM-XnBR8IZl1IokNxkeEyxJ7xG4jjLlNeaZm7Ss/edit#gid=1068374712"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        256,
+        -336
+      ],
+      "id": "51c5a005-720d-447c-a6d7-e05ca8df70df",
+      "name": "PJOK",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "Oi4EmIelLXUk1v4k",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1EC9XFM-XnBR8IZl1IokNxkeEyxJ7xG4jjLlNeaZm7Ss",
+          "mode": "list",
+          "cachedResultName": "Evaluasi (Dataset PJOK & PPKN)",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1EC9XFM-XnBR8IZl1IokNxkeEyxJ7xG4jjLlNeaZm7Ss/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 203354912,
+          "mode": "list",
+          "cachedResultName": "Hasil Evaluasi PPKN - Context Manual",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1EC9XFM-XnBR8IZl1IokNxkeEyxJ7xG4jjLlNeaZm7Ss/edit#gid=203354912"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        256,
+        32
+      ],
+      "id": "70512a92-2bdb-4711-8dff-17b0f6597963",
+      "name": "PKN",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "Oi4EmIelLXUk1v4k",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        496,
+        -768
+      ],
+      "id": "87ac0387-99e4-4a30-8606-3389f24e12e2",
+      "name": "Loop Over Items"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "dbaf5231-c5d3-4838-b823-64e2a38da967",
+              "leftValue": "={{ $json.row_number }}",
+              "rightValue": 1,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        848,
+        -752
+      ],
+      "id": "4c3986a7-f396-446e-b573-63f14f6705ec",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "ft:gpt-4.1-nano-2025-04-14:labira-riset:pjok-manualcontext:CGy8ivbD",
+          "mode": "list",
+          "cachedResultName": "FT:GPT-4.1-NANO-2025-04-14:LABIRA-RISET:PJOK-MANUALCONTEXT:CGY8IVBD"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "=Jawablah pertanyaan berikut ini : \n{{ $json.Input }}"
+            }
+          ]
+        },
+        "options": {
+          "temperature": 0.3
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 1.8,
+      "position": [
+        1136,
+        -592
+      ],
+      "id": "a6117883-966b-4b5b-8bc7-2fa2109ffde6",
+      "name": "PJOK - Manual Context",
+      "credentials": {
+        "openAiApi": {
+          "id": "6TTBnFdht0ddRODG",
+          "name": "OpenAi account (Labira)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1EC9XFM-XnBR8IZl1IokNxkeEyxJ7xG4jjLlNeaZm7Ss",
+          "mode": "list",
+          "cachedResultName": "Evaluasi (Dataset PJOK & PPKN)",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1EC9XFM-XnBR8IZl1IokNxkeEyxJ7xG4jjLlNeaZm7Ss/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1068374712,
+          "mode": "list",
+          "cachedResultName": "Hasil Evaluasi PJOK - Context Manual",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1EC9XFM-XnBR8IZl1IokNxkeEyxJ7xG4jjLlNeaZm7Ss/edit#gid=1068374712"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "row_number": "={{ $('If').item.json.row_number }}",
+            "Output": "={{ $json.message.content }}"
+          },
+          "matchingColumns": [
+            "row_number"
+          ],
+          "schema": [
+            {
+              "id": "No",
+              "displayName": "No",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Input",
+              "displayName": "Input",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Ground Truth",
+              "displayName": "Ground Truth",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Output",
+              "displayName": "Output",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Kategori",
+              "displayName": "Kategori",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1488,
+        -624
+      ],
+      "id": "8b52576f-ca54-4d1b-81a9-b2bd11f3733e",
+      "name": "Update row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "Oi4EmIelLXUk1v4k",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        480,
+        32
+      ],
+      "id": "9610485d-5c89-483f-92ec-5a3347d73427",
+      "name": "Loop Over Items1"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "dbaf5231-c5d3-4838-b823-64e2a38da967",
+              "leftValue": "={{ $json.row_number }}",
+              "rightValue": 1,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        800,
+        -32
+      ],
+      "id": "837c0da4-d3f3-4ae3-a6d9-ee27d3913577",
+      "name": "If1"
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "ft:gpt-4.1-nano-2025-04-14:labira-riset:pkn-manualcontext:CGxqUc5L",
+          "mode": "list",
+          "cachedResultName": "FT:GPT-4.1-NANO-2025-04-14:LABIRA-RISET:PKN-MANUALCONTEXT:CGXQUC5L"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "=Jawablah pertanyaan berikut ini : \n{{ $json.Input }}"
+            }
+          ]
+        },
+        "options": {
+          "temperature": 0.3
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 1.8,
+      "position": [
+        1104,
+        -48
+      ],
+      "id": "134a3ebf-3383-4631-9c2a-b930b1d97151",
+      "name": "PKN - Manual Context",
+      "credentials": {
+        "openAiApi": {
+          "id": "6TTBnFdht0ddRODG",
+          "name": "OpenAi account (Labira)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1EC9XFM-XnBR8IZl1IokNxkeEyxJ7xG4jjLlNeaZm7Ss",
+          "mode": "list",
+          "cachedResultName": "Evaluasi (Dataset PJOK & PPKN)",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1EC9XFM-XnBR8IZl1IokNxkeEyxJ7xG4jjLlNeaZm7Ss/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 203354912,
+          "mode": "list",
+          "cachedResultName": "Hasil Evaluasi PPKN - Context Manual",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1EC9XFM-XnBR8IZl1IokNxkeEyxJ7xG4jjLlNeaZm7Ss/edit#gid=203354912"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "row_number": "={{ $('If1').item.json.row_number }}",
+            "Output": "={{ $json.message.content }}"
+          },
+          "matchingColumns": [
+            "row_number"
+          ],
+          "schema": [
+            {
+              "id": "No",
+              "displayName": "No",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Input",
+              "displayName": "Input",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Ground Truth",
+              "displayName": "Ground Truth",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Output",
+              "displayName": "Output",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Kategori",
+              "displayName": "Kategori",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1536,
+        -48
+      ],
+      "id": "32a22c85-5205-4415-8039-b14ff2d2e81c",
+      "name": "Update row in sheet1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "Oi4EmIelLXUk1v4k",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1EC9XFM-XnBR8IZl1IokNxkeEyxJ7xG4jjLlNeaZm7Ss",
+          "mode": "list",
+          "cachedResultName": "Evaluasi (Dataset PJOK & PPKN)",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1EC9XFM-XnBR8IZl1IokNxkeEyxJ7xG4jjLlNeaZm7Ss/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 359280502,
+          "mode": "list",
+          "cachedResultName": "PPKN - Skenario 6",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1EC9XFM-XnBR8IZl1IokNxkeEyxJ7xG4jjLlNeaZm7Ss/edit#gid=359280502"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "row_number": "={{ $('If1').item.json.row_number }}",
+            "Output": "={{ $json.message.content }}"
+          },
+          "matchingColumns": [
+            "row_number"
+          ],
+          "schema": [
+            {
+              "id": "No",
+              "displayName": "No",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Input",
+              "displayName": "Input",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Ground Truth",
+              "displayName": "Ground Truth",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Output",
+              "displayName": "Output",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Kategori",
+              "displayName": "Kategori",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1536,
+        144
+      ],
+      "id": "4a9a04ec-d557-47d6-bd80-141e64296447",
+      "name": "Update row in sheet2",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "Oi4EmIelLXUk1v4k",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "ft:gpt-4.1-nano-2025-04-14:labira-riset:pkn-skenario6:CGxrJi2M",
+          "mode": "list",
+          "cachedResultName": "FT:GPT-4.1-NANO-2025-04-14:LABIRA-RISET:PKN-SKENARIO6:CGXRJI2M"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "=Jawablah pertanyaan berikut ini : \n{{ $json.Input }}"
+            }
+          ]
+        },
+        "options": {
+          "temperature": 0.3
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 1.8,
+      "position": [
+        1088,
+        128
+      ],
+      "id": "bd263ca2-f0ef-4581-a03f-79faf9ee1056",
+      "name": "PKN - Skenario 6",
+      "credentials": {
+        "openAiApi": {
+          "id": "6TTBnFdht0ddRODG",
+          "name": "OpenAi account (Labira)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "ft:gpt-4.1-nano-2025-04-14:labira-riset:pkn-skenario7:CGxy3x1w",
+          "mode": "list",
+          "cachedResultName": "FT:GPT-4.1-NANO-2025-04-14:LABIRA-RISET:PKN-SKENARIO7:CGXY3X1W"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "=Jawablah pertanyaan berikut ini : \n{{ $json.Input }}"
+            }
+          ]
+        },
+        "options": {
+          "temperature": 0.3
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 1.8,
+      "position": [
+        1104,
+        288
+      ],
+      "id": "ab1e1edb-99c6-4b41-90bd-1eaf3b734700",
+      "name": "PKN - Skenario 7",
+      "credentials": {
+        "openAiApi": {
+          "id": "6TTBnFdht0ddRODG",
+          "name": "OpenAi account (Labira)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1EC9XFM-XnBR8IZl1IokNxkeEyxJ7xG4jjLlNeaZm7Ss",
+          "mode": "list",
+          "cachedResultName": "Evaluasi (Dataset PJOK & PPKN)",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1EC9XFM-XnBR8IZl1IokNxkeEyxJ7xG4jjLlNeaZm7Ss/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1289145561,
+          "mode": "list",
+          "cachedResultName": "PPKN - Skenario 7",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1EC9XFM-XnBR8IZl1IokNxkeEyxJ7xG4jjLlNeaZm7Ss/edit#gid=1289145561"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "row_number": "={{ $('If1').item.json.row_number }}",
+            "Output": "={{ $json.message.content }}"
+          },
+          "matchingColumns": [
+            "row_number"
+          ],
+          "schema": [
+            {
+              "id": "No",
+              "displayName": "No",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Input",
+              "displayName": "Input",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Ground Truth",
+              "displayName": "Ground Truth",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Output",
+              "displayName": "Output",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Kategori",
+              "displayName": "Kategori",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1536,
+        304
+      ],
+      "id": "228be882-eb21-4338-b8f2-19f62cf5dd47",
+      "name": "Update row in sheet3",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "Oi4EmIelLXUk1v4k",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "ft:gpt-4.1-nano-2025-04-14:labira-riset:pjok-skenario6:CH2eaa7b",
+          "mode": "list",
+          "cachedResultName": "FT:GPT-4.1-NANO-2025-04-14:LABIRA-RISET:PJOK-SKENARIO6:CH2EAA7B"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "=Jawablah pertanyaan berikut ini : \n{{ $json.Input }}"
+            }
+          ]
+        },
+        "options": {
+          "temperature": 0.3
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 1.8,
+      "position": [
+        1136,
+        -384
+      ],
+      "id": "3478ce3a-37f0-42cf-9c62-e53b08493b5d",
+      "name": "PJOK - Skenario 6",
+      "credentials": {
+        "openAiApi": {
+          "id": "6TTBnFdht0ddRODG",
+          "name": "OpenAi account (Labira)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "ft:gpt-4.1-nano-2025-04-14:labira-riset:pjok-skenario7:CH2l0RaL",
+          "mode": "list",
+          "cachedResultName": "FT:GPT-4.1-NANO-2025-04-14:LABIRA-RISET:PJOK-SKENARIO7:CH2L0RAL"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "=Jawablah pertanyaan berikut ini : \n{{ $json.Input }}"
+            }
+          ]
+        },
+        "options": {
+          "temperature": 0.3
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 1.8,
+      "position": [
+        1136,
+        -224
+      ],
+      "id": "5fa3f323-ccd0-4364-b2ff-577cc811060b",
+      "name": "PJOK - Skenario 7",
+      "credentials": {
+        "openAiApi": {
+          "id": "6TTBnFdht0ddRODG",
+          "name": "OpenAi account (Labira)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1EC9XFM-XnBR8IZl1IokNxkeEyxJ7xG4jjLlNeaZm7Ss",
+          "mode": "list",
+          "cachedResultName": "Evaluasi (Dataset PJOK & PPKN)",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1EC9XFM-XnBR8IZl1IokNxkeEyxJ7xG4jjLlNeaZm7Ss/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 99691887,
+          "mode": "list",
+          "cachedResultName": "PJOK - Skenario 6",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1EC9XFM-XnBR8IZl1IokNxkeEyxJ7xG4jjLlNeaZm7Ss/edit#gid=99691887"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "row_number": "={{ $('If').item.json.row_number }}",
+            "Output": "={{ $json.message.content }}"
+          },
+          "matchingColumns": [
+            "row_number"
+          ],
+          "schema": [
+            {
+              "id": "No",
+              "displayName": "No",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Input",
+              "displayName": "Input",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Ground Truth",
+              "displayName": "Ground Truth",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Output",
+              "displayName": "Output",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Kategori",
+              "displayName": "Kategori",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1488,
+        -416
+      ],
+      "id": "23ba4092-bb64-4d88-97ff-ad070455bf42",
+      "name": "Update row in sheet4",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "Oi4EmIelLXUk1v4k",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1EC9XFM-XnBR8IZl1IokNxkeEyxJ7xG4jjLlNeaZm7Ss",
+          "mode": "list",
+          "cachedResultName": "Evaluasi (Dataset PJOK & PPKN)",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1EC9XFM-XnBR8IZl1IokNxkeEyxJ7xG4jjLlNeaZm7Ss/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 602423283,
+          "mode": "list",
+          "cachedResultName": "PJOK - Skenario 7",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1EC9XFM-XnBR8IZl1IokNxkeEyxJ7xG4jjLlNeaZm7Ss/edit#gid=602423283"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "row_number": "={{ $('If').item.json.row_number }}",
+            "Output": "={{ $json.message.content }}"
+          },
+          "matchingColumns": [
+            "row_number"
+          ],
+          "schema": [
+            {
+              "id": "No",
+              "displayName": "No",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Input",
+              "displayName": "Input",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Ground Truth",
+              "displayName": "Ground Truth",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Output",
+              "displayName": "Output",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Kategori",
+              "displayName": "Kategori",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1504,
+        -224
+      ],
+      "id": "9812247b-2d73-43ac-9725-6c7c24001262",
+      "name": "Update row in sheet5",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "Oi4EmIelLXUk1v4k",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1EC9XFM-XnBR8IZl1IokNxkeEyxJ7xG4jjLlNeaZm7Ss",
+          "mode": "list",
+          "cachedResultName": "Evaluasi (Dataset PJOK & PPKN)",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1EC9XFM-XnBR8IZl1IokNxkeEyxJ7xG4jjLlNeaZm7Ss/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1194253787,
+          "mode": "list",
+          "cachedResultName": "Hasil Evaluasi PJOK & PPKN - Context Manual",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1EC9XFM-XnBR8IZl1IokNxkeEyxJ7xG4jjLlNeaZm7Ss/edit#gid=1194253787"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        224,
+        336
+      ],
+      "id": "8b93a1f7-9520-4ff6-9826-b2309235e73b",
+      "name": "COMBINED",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "Oi4EmIelLXUk1v4k",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        448,
+        480
+      ],
+      "id": "ee4bff2d-b33f-4d8e-88e9-499e87208887",
+      "name": "Loop Over Items2"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "dbaf5231-c5d3-4838-b823-64e2a38da967",
+              "leftValue": "={{ $json.row_number }}",
+              "rightValue": 1,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        736,
+        464
+      ],
+      "id": "874f4d62-118c-4316-8d4e-7197b529286e",
+      "name": "If2"
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "ft:gpt-4.1-nano-2025-04-14:labira-riset:combined-manualcontext:CGqJvmVZ",
+          "mode": "list",
+          "cachedResultName": "FT:GPT-4.1-NANO-2025-04-14:LABIRA-RISET:COMBINED-MANUALCONTEXT:CGQJVMVZ"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "=Jawablah pertanyaan berikut ini : \n{{ $json.Input }}"
+            }
+          ]
+        },
+        "options": {
+          "temperature": 0.3
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 1.8,
+      "position": [
+        1072,
+        480
+      ],
+      "id": "b9496234-81b9-4547-8feb-975434485b7f",
+      "name": "Combined - Manual Context",
+      "credentials": {
+        "openAiApi": {
+          "id": "6TTBnFdht0ddRODG",
+          "name": "OpenAi account (Labira)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1EC9XFM-XnBR8IZl1IokNxkeEyxJ7xG4jjLlNeaZm7Ss",
+          "mode": "list",
+          "cachedResultName": "Evaluasi (Dataset PJOK & PPKN)",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1EC9XFM-XnBR8IZl1IokNxkeEyxJ7xG4jjLlNeaZm7Ss/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1194253787,
+          "mode": "list",
+          "cachedResultName": "Hasil Evaluasi PJOK & PPKN - Context Manual",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1EC9XFM-XnBR8IZl1IokNxkeEyxJ7xG4jjLlNeaZm7Ss/edit#gid=1194253787"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "row_number": "={{ $('If2').item.json.row_number }}",
+            "Output": "={{ $json.message.content }}"
+          },
+          "matchingColumns": [
+            "row_number"
+          ],
+          "schema": [
+            {
+              "id": "No",
+              "displayName": "No",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Input",
+              "displayName": "Input",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Ground Truth",
+              "displayName": "Ground Truth",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Output",
+              "displayName": "Output",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Kategori",
+              "displayName": "Kategori",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1552,
+        480
+      ],
+      "id": "8a4b2624-bc72-4402-8892-7701f3d49239",
+      "name": "Update row in sheet6",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "Oi4EmIelLXUk1v4k",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1EC9XFM-XnBR8IZl1IokNxkeEyxJ7xG4jjLlNeaZm7Ss",
+          "mode": "list",
+          "cachedResultName": "Evaluasi (Dataset PJOK & PPKN)",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1EC9XFM-XnBR8IZl1IokNxkeEyxJ7xG4jjLlNeaZm7Ss/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 844940618,
+          "mode": "list",
+          "cachedResultName": "PJOK&PPKN - Skenario 6",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1EC9XFM-XnBR8IZl1IokNxkeEyxJ7xG4jjLlNeaZm7Ss/edit#gid=844940618"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "row_number": "={{ $('If2').item.json.row_number }}",
+            "Output": "={{ $json.message.content }}"
+          },
+          "matchingColumns": [
+            "row_number"
+          ],
+          "schema": [
+            {
+              "id": "No",
+              "displayName": "No",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Input",
+              "displayName": "Input",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Ground Truth",
+              "displayName": "Ground Truth",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Output",
+              "displayName": "Output",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Kategori",
+              "displayName": "Kategori",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1584,
+        800
+      ],
+      "id": "2813d8c4-f3cd-46cb-ba71-1d2e6a4de14d",
+      "name": "Update row in sheet7",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "Oi4EmIelLXUk1v4k",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1EC9XFM-XnBR8IZl1IokNxkeEyxJ7xG4jjLlNeaZm7Ss",
+          "mode": "list",
+          "cachedResultName": "Evaluasi (Dataset PJOK & PPKN)",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1EC9XFM-XnBR8IZl1IokNxkeEyxJ7xG4jjLlNeaZm7Ss/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 21570702,
+          "mode": "list",
+          "cachedResultName": "PJOK&PPKN - Skenario 7",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1EC9XFM-XnBR8IZl1IokNxkeEyxJ7xG4jjLlNeaZm7Ss/edit#gid=21570702"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "row_number": "={{ $('If2').item.json.row_number }}",
+            "Output": "={{ $json.message.content }}"
+          },
+          "matchingColumns": [
+            "row_number"
+          ],
+          "schema": [
+            {
+              "id": "No",
+              "displayName": "No",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Input",
+              "displayName": "Input",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Ground Truth",
+              "displayName": "Ground Truth",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Output",
+              "displayName": "Output",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Kategori",
+              "displayName": "Kategori",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1600,
+        1056
+      ],
+      "id": "691c7688-ddfb-4033-9b0a-b5278d05f6c4",
+      "name": "Update row in sheet8",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "Oi4EmIelLXUk1v4k",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "ft:gpt-4.1-nano-2025-04-14:labira-riset:combined-skenario6:CGxmHkDu",
+          "mode": "list",
+          "cachedResultName": "FT:GPT-4.1-NANO-2025-04-14:LABIRA-RISET:COMBINED-SKENARIO6:CGXMHKDU"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "=Jawablah pertanyaan berikut ini : \n{{ $json.Input }}"
+            }
+          ]
+        },
+        "options": {
+          "temperature": 0.3
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 1.8,
+      "position": [
+        1104,
+        720
+      ],
+      "id": "7228b979-0c32-40d7-a916-e49f10d6eeb8",
+      "name": "Combined - Skenario 6",
+      "credentials": {
+        "openAiApi": {
+          "id": "6TTBnFdht0ddRODG",
+          "name": "OpenAi account (Labira)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "ft:gpt-4.1-nano-2025-04-14:labira-riset:combined-skenario7:CGxoJXJn",
+          "mode": "list",
+          "cachedResultName": "FT:GPT-4.1-NANO-2025-04-14:LABIRA-RISET:COMBINED-SKENARIO7:CGXOJXJN"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "=Jawablah pertanyaan berikut ini : \n{{ $json.Input }}"
+            }
+          ]
+        },
+        "options": {
+          "temperature": 0.3
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 1.8,
+      "position": [
+        1104,
+        1008
+      ],
+      "id": "e6046757-58bb-4d0b-b5a1-5e31e3359e0e",
+      "name": "Combined - Skenario7",
+      "credentials": {
+        "openAiApi": {
+          "id": "6TTBnFdht0ddRODG",
+          "name": "OpenAi account (Labira)"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        2112,
+        -432
+      ],
+      "id": "01f05ed4-7f71-4820-8884-3ae19ee57b5e",
+      "name": "Wait",
+      "webhookId": "61c307c3-780f-44d3-b2e5-8c70fad5b126"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        2080,
+        128
+      ],
+      "id": "f21b28a4-34ec-444e-98b0-9a0e4f564230",
+      "name": "Wait1",
+      "webhookId": "61c307c3-780f-44d3-b2e5-8c70fad5b126"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        1952,
+        864
+      ],
+      "id": "bdb630d4-7c39-44a3-a5c3-5a81aaf2f3ef",
+      "name": "Wait2",
+      "webhookId": "61c307c3-780f-44d3-b2e5-8c70fad5b126"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "COMBINED",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "PKN",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "PJOK",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "PJOK": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [],
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "PJOK - Skenario 7",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "PJOK - Manual Context": {
+      "main": [
+        [
+          {
+            "node": "Update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "PKN": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items1": {
+      "main": [
+        [],
+        [
+          {
+            "node": "If1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If1": {
+      "main": [
+        [
+          {
+            "node": "PKN - Skenario 6",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Loop Over Items1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "PKN - Manual Context": {
+      "main": [
+        [
+          {
+            "node": "Update row in sheet1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "PKN - Skenario 6": {
+      "main": [
+        [
+          {
+            "node": "Update row in sheet2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "PKN - Skenario 7": {
+      "main": [
+        [
+          {
+            "node": "Update row in sheet3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "PJOK - Skenario 6": {
+      "main": [
+        [
+          {
+            "node": "Update row in sheet4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "PJOK - Skenario 7": {
+      "main": [
+        [
+          {
+            "node": "Update row in sheet5",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "COMBINED": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items2": {
+      "main": [
+        [],
+        [
+          {
+            "node": "If2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update row in sheet1": {
+      "main": [
+        [
+          {
+            "node": "Wait1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update row in sheet2": {
+      "main": [
+        [
+          {
+            "node": "Wait1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update row in sheet3": {
+      "main": [
+        [
+          {
+            "node": "Wait1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update row in sheet4": {
+      "main": [
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update row in sheet5": {
+      "main": [
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If2": {
+      "main": [
+        [
+          {
+            "node": "Combined - Skenario7",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Loop Over Items2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Combined - Manual Context": {
+      "main": [
+        [
+          {
+            "node": "Update row in sheet6",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Combined - Skenario 6": {
+      "main": [
+        [
+          {
+            "node": "Update row in sheet7",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Combined - Skenario7": {
+      "main": [
+        [
+          {
+            "node": "Update row in sheet8",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update row in sheet6": {
+      "main": [
+        [
+          {
+            "node": "Wait2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update row in sheet7": {
+      "main": [
+        [
+          {
+            "node": "Wait2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update row in sheet8": {
+      "main": [
+        [
+          {
+            "node": "Wait2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait1": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait2": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "8619f533-3f69-44a4-bb49-17e71f1f7f8c",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "c873cbddf510d4360bd5b0f8195f81bd99f4c7aea31c79ffebce286798b44088"
+  },
+  "id": "wQAVXkByK1NvOrel",
+  "tags": []
+}

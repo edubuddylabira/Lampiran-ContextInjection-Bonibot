@@ -1,0 +1,312 @@
+{
+  "name": "Evaluasi GPT 4.1-Nano Base Model",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -1760,
+        -464
+      ],
+      "id": "68f96a5b-d0b7-4c86-bc60-3ec39e266d7e",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1dX72ZJsVyTEU0jRVSvu4uZZjpwf3JshLXpmIfvz2sS4",
+          "mode": "list",
+          "cachedResultName": "Evaluasi-Base-Model",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1dX72ZJsVyTEU0jRVSvu4uZZjpwf3JshLXpmIfvz2sS4/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1987644906,
+          "mode": "list",
+          "cachedResultName": "OpenAI",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1dX72ZJsVyTEU0jRVSvu4uZZjpwf3JshLXpmIfvz2sS4/edit#gid=1987644906"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [
+        -1536,
+        -464
+      ],
+      "id": "f55011ed-b5ba-4930-bd11-b4b46b607bc8",
+      "name": "Get row(s) in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "Oi4EmIelLXUk1v4k",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        -1328,
+        -464
+      ],
+      "id": "a6c395d6-ada7-4872-8b47-47b416fe1af0",
+      "name": "Loop Over Items"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a0e7db9f-5760-4099-8305-0bbce83b123c",
+              "name": "Question",
+              "value": "={{ JSON.stringify($json.Input).replaceAll('\"', '') }}",
+              "type": "string"
+            },
+            {
+              "id": "9f354890-0995-421d-8558-b39ac2cd7923",
+              "name": "row_number",
+              "value": "={{ $json.row_number }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -1056,
+        -400
+      ],
+      "id": "983ec1ee-c9d1-485f-92f6-586d3ce1b9cd",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1dX72ZJsVyTEU0jRVSvu4uZZjpwf3JshLXpmIfvz2sS4",
+          "mode": "list",
+          "cachedResultName": "Evaluasi-Base-Model",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1dX72ZJsVyTEU0jRVSvu4uZZjpwf3JshLXpmIfvz2sS4/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1987644906,
+          "mode": "list",
+          "cachedResultName": "OpenAI",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1dX72ZJsVyTEU0jRVSvu4uZZjpwf3JshLXpmIfvz2sS4/edit#gid=1987644906"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "row_number": "={{ $('Edit Fields').item.json.row_number }}",
+            "OpenAI": "={{ $json.text }}"
+          },
+          "matchingColumns": [
+            "row_number"
+          ],
+          "schema": [
+            {
+              "id": "Input",
+              "displayName": "Input",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Ground Truth",
+              "displayName": "Ground Truth",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "OpenAI",
+              "displayName": "OpenAI",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [
+        -464,
+        -416
+      ],
+      "id": "b13fa286-5af2-4b3a-9522-08ea9742d5b2",
+      "name": "Update row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "Oi4EmIelLXUk1v4k",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.Question }}",
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.7,
+      "position": [
+        -848,
+        -432
+      ],
+      "id": "e2d22612-6ee0-43a4-b6e6-f9d95d2b6c44",
+      "name": "Basic LLM Chain"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4.1-nano-2025-04-14",
+          "mode": "list",
+          "cachedResultName": "gpt-4.1-nano-2025-04-14"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        -928,
+        -224
+      ],
+      "id": "35cdfd7a-467d-4d91-9395-53b8fb09c572",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": "6TTBnFdht0ddRODG",
+          "name": "OpenAi account (Labira)"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Basic LLM Chain": {
+      "main": [
+        [
+          {
+            "node": "Update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "cff4203d-0ffd-4971-8a25-37f6d21b064f",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "c873cbddf510d4360bd5b0f8195f81bd99f4c7aea31c79ffebce286798b44088"
+  },
+  "id": "HAuvwgdN2ZlqyCuS",
+  "tags": []
+}
